@@ -1,5 +1,5 @@
 ---
-title: Bronze Scent Detection
+title: Bronze Scent Detection 7pm
 category: scent
 price: £130
 duration: 6 weeks
