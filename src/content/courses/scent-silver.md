@@ -15,4 +15,4 @@ featured: true
 hidden: false
 order: 2
 ---
-Progress your sniffing journey onto new, exciting scents and environments, building on scent identification, searching and indication.
+Use your dog's superpower! Over 6 weeks we cover scent identification, searching skills and scent indication in a fun, relaxed setting. Dogs from 7 months to 13 years have taken part so far.
