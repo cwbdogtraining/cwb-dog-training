@@ -6,7 +6,7 @@ duration: 6 weeks
 dates: new dates coming soon!
 status: open
 level: Open to Silver-level dogs only
-venue: Wednesbury (outdoors)
+venue: Venue TBC
 bookingUrl: https://bookwhen.com/cwbdogtraining/e/ev-sxm5y-20261018110000
 image: /images/logos/uksd-gold.jpg
 imageAlt: UK Sniffer Dogs Gold instructor badge
