@@ -1,17 +1,18 @@
 ---
-title: Silver Scent Detection
+title: Bronze Scent Detection 8pm
 category: scent
-order: 2
-price: "£140"
+price: £130
 duration: 6 weeks
-dates: "Sundays 18 Oct – 22 Nov, 10–11am"
+dates: Thursday 7th Jan 2027
 status: open
-level: Completed Bronze, or some scentwork experience (have a chat with Chris first)
-image: /images/logos/uksd-silver.jpg
+level: Beginners
+venue: Oakfield Community Centre DY5 3LT
+bookingUrl: https://bookwhen.com/cwbdogtraining/e/ev-sxtvs-20270107200000
+image: /images/logos/uksd-bronze.jpg
 imageAlt: UK Sniffer Dogs Silver instructor badge
 badge: true
 featured: true
-venue: Wednesbury (outdoors)
-bookingUrl: https://bookwhen.com/cwbdogtraining/e/ev-sp2bb-20261018100000
+hidden: false
+order: 2
 ---
 Progress your sniffing journey onto new, exciting scents and environments, building on scent identification, searching and indication.
