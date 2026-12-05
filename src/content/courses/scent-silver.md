@@ -5,7 +5,7 @@ price: £130
 duration: 6 weeks
 dates: Thursday 7th Jan 2027
 status: open
-level: Beginners
+level: Any dog, any age. No experience needed
 venue: Oakfield Community Centre DY5 3LT
 bookingUrl: https://bookwhen.com/cwbdogtraining/e/ev-sxtvs-20270107200000
 image: /images/logos/uksd-bronze.jpg
