@@ -1,9 +1,11 @@
 ---
 title: "From Wild Wolf to Sofa Hog: The Amazing Story of Dog Domestication!"
 date: 2026-10-21
-summary: How did wild wolves become the lovable, occasionally bonkers companions on our sofas? Two theories, the key differences between dogs and wolves, and what selective breeding means for our dogs today.
-image: ""
-imageAlt: ""
+summary: >-
+  How did wild wolves become the lovable, occasionally bonkers companions on our
+  sofas? Two theories, the key differences between dogs and wolves, and what
+  selective breeding means for our dogs today.
+image: /images/cavapoo-puppy.jpg
 draft: false
 ---
 Ever looked at your dog sprawled upside down on the sofa, snoring like a rusty tractor, and wondered, “How on earth would you have survived in the wild?”
