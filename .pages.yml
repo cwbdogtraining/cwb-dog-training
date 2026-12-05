@@ -235,6 +235,11 @@ content:
       - name: imageAlt
         label: Cover photo description
         type: string
+      - name: imageFocus
+        label: "Photo position: which part of the photo to keep in view when it's trimmed to fit (pick “whole” to show the entire photo)"
+        type: select
+        options:
+          values: [top, upper, centre, lower, bottom, whole]
       - name: draft
         label: Hide this post (draft)
         type: boolean

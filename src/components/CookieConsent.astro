@@ -53,6 +53,30 @@
 	);
 
 	// Load consent-only embeds (live reviews, map) once accepted. Their code sits in an inert <template>.
+	// Scripts inside a <template> don't run, so re-create them: library files first (waiting for them to
+	// load), then the inline set-up code. Widget snippets often wait for DOMContentLoaded, which has
+	// already happened by the time a visitor accepts, so those listeners are run straight away.
+	function copyScript(old: HTMLScriptElement) {
+		const s = document.createElement('script');
+		for (const a of Array.from(old.attributes)) s.setAttribute(a.name, a.value);
+		s.text = old.textContent ?? '';
+		return s;
+	}
+	function runInline(target: HTMLElement, scripts: HTMLScriptElement[]) {
+		const add = document.addEventListener;
+		document.addEventListener = function (this: Document, type: string, fn: any, opts?: any) {
+			if (type === 'DOMContentLoaded' && document.readyState !== 'loading') {
+				setTimeout(() => (typeof fn === 'function' ? fn.call(document, new Event(type)) : fn.handleEvent(new Event(type))));
+				return;
+			}
+			return add.call(this, type, fn, opts);
+		} as typeof document.addEventListener;
+		try {
+			scripts.forEach((s) => target.append(copyScript(s)));
+		} finally {
+			document.addEventListener = add;
+		}
+	}
 	function mountEmbeds() {
 		if (document.documentElement.dataset.cookieConsent !== 'granted') return;
 		document.querySelectorAll<HTMLElement>('[data-consent-embed]').forEach((root) => {
@@ -62,14 +86,21 @@
 			if (!tpl || !target) return;
 			root.dataset.mounted = 'true';
 			const frag = tpl.content.cloneNode(true) as DocumentFragment;
-			// Scripts inside a <template> don't run; re-create them so they do
-			frag.querySelectorAll('script').forEach((old) => {
-				const s = document.createElement('script');
-				for (const a of Array.from(old.attributes)) s.setAttribute(a.name, a.value);
-				s.text = old.textContent ?? '';
-				old.replaceWith(s);
-			});
+			const scripts = Array.from(frag.querySelectorAll('script'));
+			scripts.forEach((s) => s.remove());
+			const external = scripts.filter((s) => s.src);
+			const inline = scripts.filter((s) => !s.src);
 			target.append(frag);
+			const loads = external.map(
+				(old) =>
+					new Promise<void>((done) => {
+						const s = copyScript(old);
+						s.async = false;
+						s.onload = s.onerror = () => done();
+						target.append(s);
+					}),
+			);
+			Promise.all(loads).then(() => runInline(target, inline));
 			target.hidden = false;
 			const fallback = root.querySelector<HTMLElement>('[data-fallback]');
 			if (fallback) fallback.hidden = true;

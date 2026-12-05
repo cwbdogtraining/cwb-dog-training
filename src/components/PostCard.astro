@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
-import { formatDate } from '../lib/blog';
+import { coverStyle, formatDate } from '../lib/blog';
 
 interface Props {
 	post: CollectionEntry<'blog'>;
@@ -15,7 +15,7 @@ const d = post.data;
 	{
 		d.image && (
 			<div class="post__img">
-				<img src={d.image} alt={d.imageAlt} loading="lazy" />
+				<img src={d.image} alt={d.imageAlt} loading="lazy" style={coverStyle(d.imageFocus)} />
 			</div>
 		)
 	}

@@ -1,24 +1,24 @@
 ---
 import settings from '../data/settings.json';
 
-// Live Google reviews from a third-party widget (e.g. JustReview), pasted into the site settings.
-// The widget only loads after the visitor accepts cookies. Until then (or if no widget is set up),
-// the hand-picked reviews passed in as the slot are shown instead.
-const code = settings.reviewsWidgetCode?.trim() ?? '';
+// Live Google reviews widget (e.g. JustReview), pasted into the site settings. The hand-picked
+// reviews passed in as the slot always show; the widget is added alongside them, and only loads
+// after the visitor accepts cookies.
+const raw = settings.reviewsWidgetCode?.trim() ?? '';
+// JustReview's dashboard snippet doesn't always include the line that loads its library; add it if missing
+const JR_LIB = '<script src="https://justreview.co/widget/justreview.js"></script><link rel="stylesheet" href="https://justreview.co/widget/justreview.css">';
+const code = /JustReview\./.test(raw) && !/justreview\.js/.test(raw) ? JR_LIB + raw : raw;
 ---
 
 {
 	code ? (
 		<div class="live-reviews" data-consent-embed>
-			<div class="live-reviews__fallback" data-fallback>
-				<slot />
-				<p class="live-reviews__note">
-					Showing a few of our reviews.{' '}
-					<button type="button" class="live-reviews__allow" data-consent-open>
-						Allow cookies to see the latest from Google
-					</button>
-				</p>
-			</div>
+			<slot />
+			<p class="live-reviews__note" data-fallback>
+				<button type="button" class="live-reviews__allow" data-consent-open>
+					Allow cookies to see our live Google rating
+				</button>
+			</p>
 			<div class="live-reviews__widget" data-widget hidden />
 			<template data-widget-code set:html={code} />
 		</div>
@@ -47,7 +47,18 @@ const code = settings.reviewsWidgetCode?.trim() ?? '';
 		cursor: pointer;
 	}
 	.live-reviews__widget[hidden],
-	.live-reviews__fallback[hidden] {
+	.live-reviews__note[hidden] {
 		display: none;
+	}
+</style>
+
+<style is:global>
+	/* Keep the JustReview badge off the header logo: bottom-left, across from the WhatsApp button */
+	.justreview-badge {
+		top: auto !important;
+		right: auto !important;
+		left: max(16px, env(safe-area-inset-left, 0px)) !important;
+		bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+		z-index: 40 !important;
 	}
 </style>

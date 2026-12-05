@@ -44,6 +44,7 @@ const blog = defineCollection({
 		summary: z.string().optional(),
 		image: z.string().optional(),
 		imageAlt: z.string().default(''),
+		imageFocus: z.enum(['top', 'upper', 'centre', 'lower', 'bottom', 'whole']).optional(),
 		draft: z.boolean().default(false),
 	}),
 });

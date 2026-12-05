@@ -7,6 +7,7 @@ summary: >-
   selective breeding means for our dogs today.
 image: /images/WhatsApp Image 2026-12-05 at 08.26.34.jpeg
 imageAlt: Black lab standing majestically on a fallen tree trunk
+imageFocus: top
 draft: false
 ---
 Ever looked at your dog sprawled upside down on the sofa, snoring like a rusty tractor, and wondered, “How on earth would you have survived in the wild?”

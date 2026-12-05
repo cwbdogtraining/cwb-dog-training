@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import PostCard from '../../components/PostCard.astro';
 import Icon from '../../components/Icon.astro';
-import { getPosts, formatDate } from '../../lib/blog';
+import { coverStyle, getPosts, formatDate } from '../../lib/blog';
 
 export async function getStaticPaths() {
 	const posts = await getPosts();
@@ -31,7 +31,7 @@ const { Content } = await render(post);
 			{
 				d.image && (
 					<div class="post-cover frame">
-						<img src={d.image} alt={d.imageAlt} />
+						<img src={d.image} alt={d.imageAlt} style={coverStyle(d.imageFocus)} />
 					</div>
 				)
 			}

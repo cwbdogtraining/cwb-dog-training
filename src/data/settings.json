@@ -14,7 +14,7 @@
   "bookwhenUrl": "https://bookwhen.com/cwbdogtraining",
   "googleReviewsUrl": "https://maps.google.com/maps?cid=6871893268668114605",
   "rating": "5.0",
-  "reviewCount": 27,
+  "reviewCount": 29,
   "reviewsWidgetProvider": "JustReview",
   "reviewsWidgetCode": "<script>\n  document.addEventListener('DOMContentLoaded', function() {\n    JustReview.initBadge('VjFqUzc2dkxFS2M5c1BRQ1pLTnFzUT09', {\n      styles: {\n        left: '0px',\n        top: '0px',\n        borderRadius: '0px 0px 0px 0px',\n        backgroundColor: 'rgba(0, 0, 0, 1)',\n        color: 'rgba(255, 255, 255, 1)',\n        ratingBorderRadius: '0px'\n      },\n      showJustReviewLogo: true,\n      enableAggregateRatings: false,\n      disableOnMobile: false,\n      fadeOutWhenScrollingOnMobile: false,\n      services: ['google']\n    });\n  });\n</script>",
   "mapQuery": "Wall Heath, Kingswinford",
