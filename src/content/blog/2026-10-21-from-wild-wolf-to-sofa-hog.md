@@ -5,7 +5,8 @@ summary: >-
   How did wild wolves become the lovable, occasionally bonkers companions on our
   sofas? Two theories, the key differences between dogs and wolves, and what
   selective breeding means for our dogs today.
-image: /images/cavapoo-puppy.jpg
+image: /images/WhatsApp Image 2026-12-05 at 08.26.34.jpeg
+imageAlt: Black lab standing majestically on a fallen tree trunk
 draft: false
 ---
 Ever looked at your dog sprawled upside down on the sofa, snoring like a rusty tractor, and wondered, “How on earth would you have survived in the wild?”
