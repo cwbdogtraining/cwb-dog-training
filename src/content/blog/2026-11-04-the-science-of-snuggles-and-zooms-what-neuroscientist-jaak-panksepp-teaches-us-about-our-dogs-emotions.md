@@ -3,15 +3,12 @@ title: >-
   The Science of Snuggles and Zooms: What Neuroscientist Jaak Panksepp Teaches
   Us About Our Dogs' Emotions
 date: 2026-11-04
-summary: >
+summary: >+
   Every dog owner has been there. You walk through the door after a brutal day
   at work, and your pup immediately drops their toy, walks over, and rests their
   chin on your knee. Or perhaps you grab their leash, and they explode into a
   flurry of spins and joyful barks.
 
-  For decades, science was cautious about using words like "joy" or "grief" to
-  describe animals. Traditional behaviourism suggested that dogs were simply
-  reacting to cues to get rewards. But as pet parents, we knew better.
 image: /images/WhatsApp Image 2026-12-05 at 08.27.09.jpeg
 imageAlt: Two black labs snuggling on a bed
 draft: false
